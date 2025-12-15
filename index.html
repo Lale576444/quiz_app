@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster -Quiz Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>QUIZMASTER </span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <button class="nav-btn" onclick="showHistory()" id="historyBtn">
+                    <i class="fas fa-history"></i> HISTORY
+                </button>
+                <button class="nav-btn" onclick="showStarred()" id="starredBtn">
+                    <i class="fas fa-star"></i> STARRED
+                </button>
+                <button class="nav-btn" onclick="showLogin()" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i> LOGIN
+                </button>
+            </div>
+            <div class="user-profile" id="userProfile">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <span class="user-name" id="displayUserName">User</span>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="screen active" id="loginScreen">
+        <div class="auth-wrapper">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <i class="fas fa-lock"></i>
+                    <h1>WELCOME</h1>
+                    <p>Login to continue your learning journey</p>
+                </div>
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="loginEmail" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="loginPassword" placeholder="Password" required>
+                    </div>
+                    <div class="alert hidden" id="loginAlert"></div>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> LOGIN
+                    </button>
+                </form>
+                <div class="auth-divider">
+                    <span>OR</span>
+                </div>
+                <div class="social-login">
+                    <button class="social-btn google" onclick="socialLogin('google')">
+                        <i class="fab fa-google"></i> CONTINUE WITH GOOGLE
+                    </button>
+                    <button class="social-btn facebook" onclick="socialLogin('facebook')">
+                        <i class="fab fa-facebook-f"></i> CONTINUE WITH FACEBOOK
+                    </button>
+                </div>
+                <div class="auth-footer">
+                    <p>Don't have an account? <a href="#" onclick="showRegister()">Sign Up</a></p>
+                    <p><a href="#" onclick="guestLogin()">Continue as Guest</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="screen" id="registerScreen">
+        <div class="auth-wrapper">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <i class="fas fa-user-plus"></i>
+                    <h1>CREATE ACCOUNT</h1>
+                    <p>Join thousands of learners worldwide</p>
+                </div>
+                <form id="registerForm" class="auth-form">
+                    <div class="form-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="registerName" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="registerEmail" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="registerPassword" placeholder="Password (min 6 characters)" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="registerConfirmPassword" placeholder="Confirm Password" required>
+                    </div>
+                    <div class="alert hidden" id="registerAlert"></div>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-user-plus"></i> CREATE ACCOUNT
+                    </button>
+                </form>
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="screen" id="dashboardScreen">
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <h1>CHOOSE YOUR SUBJECT</h1>
+                <p>Select a subject and test your knowledge with interactive quizzes</p>
+            </div>
+
+            <div class="controls-panel">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search subjects..." oninput="filterSubjects()">
+                </div>
+                <div class="filter-group">
+                    <select id="categoryFilter" onchange="filterSubjects()">
+                        <option value="all">ALL CATEGORIES</option>
+                        <option value="Exact">Exact</option>
+                        <option value="Humanities">Humanities</option>
+                    </select>
+                    <select id="difficultyFilter" onchange="filterSubjects()">
+                        <option value="all">ALL LEVELS</option>
+                        <option value="easy">EASY</option>
+                        <option value="medium">MEDIUM</option>
+                        <option value="hard">HARD</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="subjects-grid" id="subjectsGrid">
+                <div class="subject-card" data-subject="Mathematics" data-category="science" onclick="selectSubject('Mathematics')">
+                    <div class="card-header">
+                        <div class="subject-icon math">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <button class="star-btn" onclick="toggleStar(event, 'Mathematics')">
+                            <i class="far fa-star"></i>
+                        </button>
+                    </div>
+                    <h3>MATHEMATICS</h3>
+                    <p>Master numbers, equations and problem-solving skills</p>
+                    <div class="card-stats">
+                        <span><i class="fas fa-question-circle"></i> 5 Questions</span>
+                        <span><i class="fas fa-layer-group"></i> 3 Levels</span>
+                    </div>
+                    <div class="card-badge">POPULAR</div>
+                </div>
+
+                <div class="subject-card" data-subject="Physics" data-category="science" onclick="selectSubject('Physics')">
+                    <div class="card-header">
+                        <div class="subject-icon physics">
+                            <i class="fas fa-atom"></i>
+                        </div>
+                        <button class="star-btn" onclick="toggleStar(event, 'Physics')">
+                            <i class="far fa-star"></i>
+                        </button>
+                    </div>
+                    <h3>PHYSICS</h3>
+                    <p>Explore the fundamental laws of nature and universe</p>
+                    <div class="card-stats">
+                        <span><i class="fas fa-question-circle"></i> 5 Questions</span>
+                        <span><i class="fas fa-layer-group"></i> 3 Levels</span>
+                    </div>
+                </div>
+
+                <div class="subject-card" data-subject="Chemistry" data-category="science" onclick="selectSubject('Chemistry')">
+                    <div class="card-header">
+                        <div class="subject-icon chemistry">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <button class="star-btn" onclick="toggleStar(event, 'Chemistry')">
+                            <i class="far fa-star"></i>
+                        </button>
+                    </div>
+                    <h3>CHEMISTRY</h3>
+                    <p>Discover chemical reactions and molecular structures</p>
+                    <div class="card-stats">
+                        <span><i class="fas fa-question-circle"></i> 5 Questions</span>
+                        <span><i class="fas fa-layer-group"></i> 3 Levels</span>
+                    </div>
+                </div>
+
+                <div class="subject-card" data-subject="Biology" data-category="science" onclick="selectSubject('Biology')">
+                    <div class="card-header">
+                        <div class="subject-icon biology">
+                            <i class="fas fa-dna"></i>
+                        </div>
+                        <button class="star-btn" onclick="toggleStar(event, 'Biology')">
+                            <i class="far fa-star"></i>
+                        </button>
+                    </div>
+                    <h3>BIOLOGY</h3>
+                    <p>Study life forms and biological processes</p>
+                    <div class="card-stats">
+                        <span><i class="fas fa-question-circle"></i> 5 Questions</span>
+                        <span><i class="fas fa-layer-group"></i> 3 Levels</span>
+                    </div>
+                    <div class="card-badge ">TRENDING</div>
+                </div>
+
+                <div class="subject-card" data-subject="History","Biology" data-category="Humanities" onclick="selectSubject('History','Biology')">
+                    <div class="card-header">
+                        <div class="subject-icon history">
+                            <i class="fas fa-landmark"></i>
+                        </div>
+                        <button class="star-btn" onclick="toggleStar(event, 'History')">
+                            <i class="far fa-star"></i>
+                        </button>
+                    </div>
+                    <h3>HISTORY</h3>
+                    <p>Journey through time and historical events</p>
+                    <div class="card-stats">
+                        <span><i class="fas fa-question-circle"></i> 5 Questions</span>
+                        <span><i class="fas fa-layer-group"></i> 3 Levels</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="screen" id="difficultyScreen">
+        <div class="difficulty-wrapper">
+            <button class="back-button" onclick="backToDashboard()">
+                <i class="fas fa-arrow-left"></i> BACK
+            </button>
+            <div class="difficulty-header">
+                <h1 id="selectedSubjectTitle">MATHEMATICS</h1>
+                <p>Choose your difficulty level</p>
+            </div>
+            <div class="difficulty-grid">
+                <div class="difficulty-option easy" onclick="startQuiz('Easy')">
+                    <div class="diff-icon">
+                        <i class="fas fa-smile"></i>
+                    </div>
+                    <h2>EASY</h2>
+                    <p>Perfect for beginners</p>
+                    <ul class="diff-features">
+                        <li><i class="fas fa-check"></i> 5 Questions</li>
+                        <li><i class="fas fa-check"></i> No Time Limit</li>
+                        <li><i class="fas fa-check"></i> Basic Concepts</li>
+                        <li><i class="fas fa-check"></i> Hints Available</li>
+                    </ul>
+                    <button class="start-btn">START QUIZ</button>
+                </div>
+
+                <div class="difficulty-option medium" onclick="startQuiz('Medium')">
+                    <div class="diff-icon">
+                        <i class="fas fa-meh"></i>
+                    </div>
+                    <h2>MEDIUM</h2>
+                    <p>Challenge yourself</p>
+                    <ul class="diff-features">
+                        <li><i class="fas fa-check"></i> 5 Questions</li>
+                        <li><i class="fas fa-check"></i> 10 Minutes</li>
+                        <li><i class="fas fa-check"></i> Intermediate Level</li>
+                        <li><i class="fas fa-check"></i> Limited Hints</li>
+                    </ul>
+                    <button class="start-btn">START QUIZ</button>
+                </div>
+
+                <div class="difficulty-option hard" onclick="startQuiz('Hard')">
+                    <div class="diff-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h2>HARD</h2>
+                    <p>For experts only</p>
+                    <ul class="diff-features">
+                        <li><i class="fas fa-check"></i> 5 Questions</li>
+                        <li><i class="fas fa-check"></i> 7 Minutes</li>
+                        <li><i class="fas fa-check"></i> Advanced Topics</li>
+                        <li><i class="fas fa-check"></i> No Hints</li>
+                    </ul>
+                    <button class="start-btn">START QUIZ</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="screen" id="quizScreen">
+        <div class="quiz-wrapper">
+            <div class="quiz-header">
+                <div class="quiz-meta">
+                    <span class="quiz-subject-tag" id="quizSubjectTag"></span>
+                    <span class="quiz-difficulty-tag" id="quizDifficultyTag"></span>
+                </div>
+                <div class="quiz-controls">
+                    <button class="control-btn" onclick="pauseQuiz()" id="pauseBtn">
+                        <i class="fas fa-pause"></i> PAUSE
+                    </button>
+                    <button class="control-btn danger" onclick="exitQuiz()">
+                        <i class="fas fa-times"></i> EXIT
+                    </button>
+                </div>
+            </div>
+
+            <div class="progress-wrapper">
+                <div class="progress-info">
+                    <span class="question-counter">
+                        QUESTION <span id="currentQuestionNum">1</span> OF <span id="totalQuestions">5</span>
+                    </span>
+                    <span class="timer-display" id="timerDisplay">
+                        <i class="fas fa-clock"></i> <span id="timeRemaining">00:00</span>
+                    </span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <div class="lifelines-panel">
+                <button class="lifeline-btn" id="fiftyFiftyBtn" onclick="useFiftyFifty()" title="50:50">
+                    <i class="fas fa-divide"></i> 50:50
+                </button>
+                <button class="lifeline-btn" id="skipBtn" onclick="skipQuestion()" title="Skip Question">
+                    <i class="fas fa-forward"></i> SKIP
+                </button>
+                <button class="lifeline-btn" id="hintBtn" onclick="showHint()" title="Show Hint">
+                    <i class="fas fa-lightbulb"></i> HINT
+                </button>
+            </div>
+
+            <div class="question-card">
+                <h2 class="question-text" id="questionText"></h2>
+                <div class="hint-box hidden" id="hintBox"></div>
+                <div class="answers-container" id="answersContainer"></div>
+            </div>
+
+            <div class="quiz-navigation">
+                <button class="nav-btn secondary" onclick="previousQuestion()" id="prevBtn" disabled>
+                    <i class="fas fa-arrow-left"></i> PREVIOUS
+                </button>
+                <button class="nav-btn primary" onclick="nextQuestion()" id="nextBtn">
+                    NEXT <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal" id="pauseModal">
+        <div class="modal-content pause-content">
+            <i class="fas fa-pause-circle modal-icon"></i>
+            <h2>QUIZ PAUSED</h2>
+            <p>Take a break. Resume when you're ready.</p>
+            <div class="pause-stats">
+                <div class="stat-box">
+                    <div class="stat-value" id="pauseTimeElapsed">00:00</div>
+                    <div class="stat-label">TIME ELAPSED</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="pauseAnswered">0/5</div>
+                    <div class="stat-label">ANSWERED</div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-primary" onclick="resumeQuiz()">
+                    <i class="fas fa-play"></i> RESUME QUIZ
+                </button>
+                <button class="btn-secondary" onclick="exitQuiz()">
+                    <i class="fas fa-times"></i> EXIT QUIZ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <section class="screen" id="reviewScreen">
+        <div class="review-wrapper">
+            <button class="back-button" onclick="backToQuiz()">
+                <i class="fas fa-arrow-left"></i> BACK TO QUIZ
+            </button>
+            <div class="review-header">
+                <h1>REVIEW YOUR ANSWERS</h1>
+                <p>Check your responses before final submission</p>
+            </div>
+            <div class="review-grid" id="reviewGrid"></div>
+            <div class="review-actions">
+                <button class="btn-secondary" onclick="backToQuiz()">
+                    <i class="fas fa-arrow-left"></i> BACK TO QUIZ
+                </button>
+                <button class="btn-primary" onclick="submitQuiz()">
+                    <i class="fas fa-check-circle"></i> SUBMIT QUIZ
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="screen" id="resultsScreen">
+        <div class="results-wrapper">
+            <div class="results-card">
+                <div class="results-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h1>QUIZ COMPLETED!</h1>
+                <div class="score-display">
+                    <div class="score-circle">
+                        <svg class="score-svg" viewBox="0 0 200 200">
+                            <circle class="score-bg" cx="100" cy="100" r="90"></circle>
+                            <circle class="score-progress" cx="100" cy="100" r="90" id="scoreCircle"></circle>
+                        </svg>
+                        <div class="score-text">
+                            <span class="score-number" id="scoreNumber">0</span>
+                            <span class="score-total">/5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-stats">
+                    <div class="result-stat">
+                        <i class="fas fa-check-circle"></i>
+                        <div class="stat-value" id="correctAnswers">0</div>
+                        <div class="stat-label">CORRECT</div>
+                    </div>
+                    <div class="result-stat">
+                        <i class="fas fa-times-circle"></i>
+                        <div class="stat-value" id="wrongAnswers">0</div>
+                        <div class="stat-label">WRONG</div>
+                    </div>
+                    <div class="result-stat">
+                        <i class="fas fa-clock"></i>
+                        <div class="stat-value" id="timeTaken">0:00</div>
+                        <div class="stat-label">TIME</div>
+                    </div>
+                    <div class="result-stat">
+                        <i class="fas fa-percent"></i>
+                        <div class="stat-value" id="percentage">0%</div>
+                        <div class="stat-label">SCORE</div>
+                    </div>
+                </div>
+
+                <div class="performance-message" id="performanceMessage"></div>
+
+                <div class="results-actions">
+                    <button class="btn-primary" onclick="viewDetailedAnswers()">
+                        <i class="fas fa-list-check"></i> VIEW ANSWERS
+                    </button>
+                    <button class="btn-secondary" onclick="shareResults()">
+                        <i class="fas fa-share-alt"></i> SHARE RESULTS
+                    </button>
+                    <button class="btn-secondary" onclick="retryQuiz()">
+                        <i class="fas fa-redo"></i> TRY AGAIN
+                    </button>
+                    <button class="btn-secondary" onclick="backToDashboard()">
+                        <i class="fas fa-home"></i> HOME
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="screen" id="answersScreen">
+        <div class="answers-wrapper">
+            <button class="back-button" onclick="backToResults()">
+                <i class="fas fa-arrow-left"></i> BACK
+            </button>
+            <div class="answers-header">
+                <h1>CORRECT ANSWERS & EXPLANATIONS</h1>
+                <p>Learn from your mistakes and improve</p>
+            </div>
+            <div class="answers-list" id="answersList"></div>
+        </div>
+    </section>
+
+    <section class="screen" id="historyScreen">
+        <div class="history-wrapper">
+            <button class="back-button" onclick="backToDashboard()">
+                <i class="fas fa-arrow-left"></i> BACK
+            </button>
+            <div class="history-header">
+                <h1>YOUR QUIZ HISTORY</h1>
+                <p>Track your progress and performance over time</p>
+            </div>
+            <div class="history-filters">
+                <button class="filter-tab active" data-filter="all" onclick="filterHistory('all')">ALL</button>
+                <button class="filter-tab" data-filter="Mathematics" onclick="filterHistory('Mathematics')">MATH</button>
+                <button class="filter-tab" data-filter="Physics" onclick="filterHistory('Physics')">PHYSICS</button>
+                <button class="filter-tab" data-filter="Chemistry" onclick="filterHistory('Chemistry')">CHEMISTRY</button>
+                <button class="filter-tab" data-filter="Biology" onclick="filterHistory('Biology')">BIOLOGY</button>
+                <button class="filter-tab" data-filter="History" onclick="filterHistory('History')">HISTORY</button>
+            </div>
+            <div class="history-list" id="historyList"></div>
+        </div>
+    </section>
+
+    <section class="screen" id="starredScreen">
+        <div class="starred-wrapper">
+            <button class="back-button" onclick="backToDashboard()">
+                <i class="fas fa-arrow-left"></i> BACK
+            </button>
+            <div class="starred-header">
+                <h1>STARRED SUBJECTS</h1>
+                <p>Your favorite subjects for quick access</p>
+            </div>
+            <div class="subjects-grid" id="starredGrid"></div>
+        </div>
+    </section>
+
+    <div class="modal" id="shareModal">
+        <div class="modal-content share-content">
+            <button class="modal-close" onclick="closeShareModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <i class="fas fa-share-nodes modal-icon"></i>
+            <h2>SHARE YOUR RESULTS</h2>
+            <div class="share-preview" id="sharePreview"></div>
+            <div class="share-options">
+                <button class="share-btn email" onclick="shareViaEmail()">
+                    <i class="fas fa-envelope"></i> EMAIL
+                </button>
+                <button class="share-btn copy" onclick="copyShareLink()">
+                    <i class="fas fa-copy"></i> COPY LINK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
